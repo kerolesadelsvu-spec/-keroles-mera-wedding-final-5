@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17130f">
+<title>Keroles &amp; Mera — Wedding Invitation</title>
+<style>
+:root{--gold:#d9bd83;--cream:#fff8eb;--ink:#211a15;--wine:#4c2029}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Georgia,"Times New Roman",serif;background:#17130f;color:var(--cream)}
+body{overflow-x:hidden}
+.page{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:0;padding:26px 16px;position:relative;isolation:isolate}
+.page:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 50% 20%,#49382b 0%,#211914 44%,#100e0c 100%)}
+.glow{position:fixed;width:240px;height:240px;border-radius:50%;background:#d9bd83;opacity:.07;filter:blur(60px);top:12%;left:calc(50% - 120px);z-index:-1}
+.card{width:min(100%,480px);min-height:660px;border:1px solid rgba(217,189,131,.65);padding:22px;border-radius:3px;position:relative;box-shadow:0 20px 80px #0008;background-color:#211914;background-image:linear-gradient(rgba(24,17,13,.48),rgba(24,17,13,.58)),url('couple.jpg');background-size:cover;background-position:68% center;background-repeat:no-repeat;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.card:before,.card:after{content:"✦";position:absolute;color:var(--gold);font-size:21px;opacity:.8}
+.card:before{top:13px;left:15px}.card:after{bottom:13px;right:15px}
+.kicker{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin:0 0 22px}
+.ornament{color:var(--gold);letter-spacing:8px;font-size:15px;margin:15px 0}
+.names{font-size:clamp(38px,10vw,58px);font-weight:normal;line-height:1.08;margin:12px 0;color:var(--cream)}
+.amp{font-style:italic;color:var(--gold);font-size:.75em}
+.invite-text{font-size:15px;line-height:1.8;max-width:310px;color:#e8dcc8}
+.details{width:100%;display:grid;gap:15px;margin:22px 0}
+.detail-label{font-family:Arial,sans-serif;font-size:9px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:5px}
+.detail-value{font-size:17px;color:var(--cream)}
+.venue{font-size:22px;color:var(--gold)}
+.btn{border:1px solid var(--gold);background:transparent;color:var(--cream);padding:12px 20px;text-decoration:none;letter-spacing:1.5px;font-size:10px;text-transform:uppercase;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.25s}
+.btn:hover{background:var(--gold);color:#211a15}
+.small{font-family:Arial,sans-serif;font-size:10px;letter-spacing:1px;color:#b7a994}
+#cover{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(145deg,#39261f,#17110e);padding:24px;transition:opacity 1s,transform 1s}
+#cover.hide{opacity:0;transform:scale(1.06);pointer-events:none}
+.envelope-wrap{width:min(78vw,300px);height:205px;position:relative;margin:15px auto 25px;cursor:pointer;filter:drop-shadow(0 15px 18px #0008)}
+.envelope{position:absolute;inset:0;background:#a9875b;border:1px solid #e4c996;overflow:hidden}
+.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#d3b17a,#8c6848)}
+.env-left,.env-right,.env-bottom{position:absolute;width:0;height:0;border-style:solid}
+.env-left{left:0;top:0;border-width:102px 0 103px 150px;border-color:transparent transparent transparent #b48f5d}
+.env-right{right:0;top:0;border-width:102px 150px 103px 0;border-color:transparent #99734d transparent transparent}
+.env-bottom{left:0;bottom:0;border-width:0 150px 115px;border-color:transparent transparent #c6a16b}
+.flap{position:absolute;left:0;top:0;width:0;height:0;border-left:150px solid transparent;border-right:150px solid transparent;border-top:120px solid #e0bf85;transform-origin:top;transition:transform .8s;z-index:2}
+.seal{position:absolute;z-index:3;left:50%;top:53%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:#702d34;border:2px solid #d9bd83;display:grid;place-items:center;color:#f6dfae;font-size:23px;box-shadow:0 3px 9px #0006;transition:opacity .4s}
+.envelope-wrap.open .flap{transform:rotateX(180deg);z-index:0}
+.envelope-wrap.open .seal{opacity:0}
+.tap{font-family:Arial,sans-serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{opacity:.45}}
+#mainContent{opacity:0;transform:translateY(14px);transition:opacity 1s .35s,transform 1s .35s;pointer-events:none}
+#mainContent.show{opacity:1;transform:none;pointer-events:auto}
+.countdown{display:flex;justify-content:center;gap:14px;margin:18px 0 25px}
+.unit strong{display:block;font-size:23px;font-weight:normal;color:var(--gold)}
+.unit span{font:9px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#b7a994}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin-top:5px}
+.forms{width:min(100%,480px);margin:22px auto 34px;padding:0;position:relative;opacity:0;transform:translateY(14px);transition:opacity 1s .35s,transform 1s .35s;pointer-events:none}
+.forms.show{opacity:1;transform:none;pointer-events:auto}
+.form-shell{position:relative;padding:22px 16px 16px;border:1px solid rgba(217,189,131,.72);background:linear-gradient(145deg,rgba(49,34,27,.98),rgba(22,16,13,.98));box-shadow:0 18px 55px #0009;text-align:center}
+.form-shell:before,.form-shell:after{content:"✦";position:absolute;color:var(--gold);font-size:17px;opacity:.85}
+.form-shell:before{top:10px;left:12px}.form-shell:after{bottom:10px;right:12px}
+.form-ornament{color:var(--gold);font-size:18px;letter-spacing:7px;margin:0 0 9px}
+.form-heading{margin:0;color:var(--cream);font-size:clamp(22px,6vw,29px);font-weight:normal;line-height:1.2}
+.form-subheading{max-width:330px;margin:10px auto 17px;color:#d7c5a8;font:11px/1.8 Arial,sans-serif;letter-spacing:.5px}
+.form-rule{width:74px;height:1px;background:var(--gold);margin:0 auto 17px;opacity:.75}
+.form-frame{padding:7px;background:#f8f1e5;border:1px solid rgba(217,189,131,.8);box-shadow:inset 0 0 0 1px rgba(76,32,41,.12)}
+.forms iframe{display:block;width:100%;height:1150px;border:0;background:#fff;border-radius:1px}
+.form-footnote{margin:13px 0 0;color:#c9b38e;font:9px Arial,sans-serif;letter-spacing:1.7px;text-transform:uppercase}
+.tally-embed-wrap{width:100%;max-width:410px;margin:0 auto;overflow:hidden;border:1px solid rgba(217,189,131,.48);background:transparent}
+.tally-embed-wrap iframe{display:block;width:100%;min-height:650px;border:0;background:transparent}
+
+.footer{font:9px Arial,sans-serif;letter-spacing:2px;color:#d6c3a3;margin-top:25px}
+
+/* Custom RSVP form — invitation-matched antique gold and deep wine */
+.rsvp-form{text-align:left;max-width:390px;margin:0 auto}
+.rsvp-label{display:block;margin:14px 0 7px;color:var(--gold);font:10px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase}
+.rsvp-input{display:block;width:100%;border:1px solid rgba(217,189,131,.58);border-radius:2px;background:rgba(255,248,235,.07);color:var(--cream);padding:13px 12px;font:14px Georgia,"Times New Roman",serif;outline:none;transition:border-color .2s,background .2s}
+.rsvp-input::placeholder{color:#b9a991;opacity:.8}.rsvp-input:focus{border-color:var(--gold);background:rgba(255,248,235,.11)}.rsvp-input option{background:#211914;color:var(--cream)}
+.rsvp-fieldset{border:0;padding:0;margin:15px 0 4px;min-width:0}.rsvp-fieldset legend{padding:0}
+.rsvp-choice{display:flex;align-items:center;gap:10px;margin:9px 0;padding:11px 12px;border:1px solid rgba(217,189,131,.35);background:rgba(255,248,235,.045);color:#eee1cb;font:13px Georgia,"Times New Roman",serif;cursor:pointer}
+.rsvp-choice input{accent-color:#d9bd83;width:16px;height:16px;margin:0}.rsvp-choice:has(input:checked){border-color:var(--gold);background:rgba(217,189,131,.12)}
+.rsvp-message{resize:vertical;min-height:88px}.optional{color:#ad9b82;letter-spacing:.5px;text-transform:none;font-size:9px}
+.rsvp-submit{width:100%;margin:20px 0 8px;padding:14px 18px;border:1px solid var(--gold);background:linear-gradient(110deg,#d9bd83,#b28b55);color:#211914;font:11px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:filter .2s,transform .2s}
+.rsvp-submit:hover{filter:brightness(1.08);transform:translateY(-1px)}.rsvp-submit:disabled{opacity:.6;cursor:wait;transform:none}.rsvp-submit span{margin-left:8px;font-size:15px}
+.rsvp-status{margin:8px 0 0;text-align:center;color:#bca98b;font:10px/1.6 Arial,sans-serif;letter-spacing:.3px}
+.rsvp-success{text-align:center;padding:30px 8px 22px;color:var(--cream)}.rsvp-success[hidden]{display:none}.success-mark{color:var(--gold);font-size:34px}
+.rsvp-success h3{margin:10px 0;color:var(--gold);font-size:30px;font-weight:normal}.rsvp-success p{max-width:300px;margin:0 auto;color:#e3d4bd;font-size:14px;line-height:1.8}
+.success-signature{margin-top:18px;color:var(--gold);font-size:12px;font-style:italic;letter-spacing:1px}
+
+@media(max-height:760px){.card{min-height:610px}.page{padding:12px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<main class="page">
+  <section class="card">
+    <div id="cover">
+      <p class="kicker">A celebration of love</p>
+      <div class="ornament">✦ ❧ ✦</div>
+      <h1 class="names">Keroles <span class="amp">&amp;</span><br>Mera</h1>
+      <p class="invite-text">A special invitation awaits you</p>
+      <div class="envelope-wrap" id="envelope" role="button" tabindex="0" aria-label="Open the wedding invitation">
+        <div class="envelope"><div class="env-left"></div><div class="env-right"></div><div class="env-bottom"></div><div class="flap"></div><div class="seal">K<span style="font-size:12px">&amp;</span>M</div></div>
+      </div>
+      <div class="tap">Tap to open the invitation</div>
+    </div>
+    <div id="mainContent">
+      <p class="kicker">Together with our families</p>
+      <div class="ornament">✦ ❧ ✦</div>
+      <p class="invite-text">Joyfully invite you to celebrate the beginning of our forever.</p>
+      <h1 class="names">Keroles <span class="amp">&amp;</span><br>Mera</h1>
+      <div class="ornament">— ✧ —</div>
+      <div class="details">
+        <div><div class="detail-label">Save the date</div><div class="detail-value">Thursday, February 4, 2027</div></div>
+        <div><div class="detail-label">At</div><div class="detail-value">8:00 PM</div></div>
+        <div><div class="detail-label">The venue</div><div class="detail-value venue">Maldivia</div></div>
+      </div>
+      <div class="detail-label">Counting down to our big day</div>
+      <div class="countdown" aria-label="Countdown">
+        <div class="unit"><strong id="days">000</strong><span>Days</span></div>
+        <div class="unit"><strong id="hours">00</strong><span>Hours</span></div>
+        <div class="unit"><strong id="minutes">00</strong><span>Minutes</span></div>
+        <div class="unit"><strong id="seconds">00</strong><span>Seconds</span></div>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://maps.app.goo.gl/SRLVmoY811MpprKi9?g_st=ac" target="_blank" rel="noopener">⌖ Open venue map</a>
+        <button class="btn" id="calendarBtn" type="button">＋ Save the date</button>
+      </div>
+      
+      <p class="footer">YOUR PRESENCE IS OUR GREATEST GIFT</p>
+    </div>
+  </section>
+  <section class="forms" id="rsvp" aria-label="Wedding attendance confirmation">
+    <div class="form-shell">
+      <p class="form-ornament">✦ ❧ ✦</p>
+      <h2 class="form-heading">A Note for Keroles &amp; Mera</h2>
+      <p class="form-subheading">Your presence would make our day even more special. Kindly let us know if you can celebrate with us.</p>
+      <div class="form-rule"></div>
+      <div class="tally-embed-wrap">
+        <iframe
+          data-tally-src="https://tally.so/embed/gbL9YP?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"
+          loading="lazy"
+          width="100%"
+          height="650"
+          frameborder="0"
+          marginheight="0"
+          marginwidth="0"
+          title="Keroles &amp; Mera Wedding RSVP">
+        </iframe>
+      </div>
+      <script>
+        (function(){
+          var d=document,w="https://tally.so/widgets/embed.js";
+          function loadTally(){
+            if(typeof Tally!=="undefined"){Tally.loadEmbeds();return;}
+            d.querySelectorAll("iframe[data-tally-src]:not([src])").forEach(function(e){e.src=e.dataset.tallySrc;});
+          }
+          if(typeof Tally!=="undefined"){loadTally();}
+          else if(!d.querySelector('script[src="'+w+'"]')){
+            var s=d.createElement("script");s.src=w;s.onload=loadTally;s.onerror=loadTally;
+            (d.head||d.body).appendChild(s);
+          }
+        })();
+      </script>
+      <p class="form-footnote">With love · Keroles &amp; Mera</p>
+    </div>
+  </section>
+</main>
+<audio id="weddingMusic" src="wedding-song.mp3" preload="auto" autoplay loop playsinline></audio>
+<script>
+const cover=document.getElementById('cover'), envelope=document.getElementById('envelope'), main=document.getElementById('mainContent'), rsvp=document.getElementById('rsvp'), music=document.getElementById('weddingMusic');
+// Try autoplay on page load. If blocked, the envelope-opening tap starts playback.
+function startMusic(){ if(!music || !music.paused) return; const attempt=music.play(); if(attempt && typeof attempt.catch==='function') attempt.catch(()=>{}); }
+startMusic();
+function openInvite(){ if(cover.classList.contains('hide')) return; startMusic(); envelope.classList.add('open'); setTimeout(()=>{cover.classList.add('hide');main.classList.add('show');rsvp.classList.add('show');},650); }
+envelope.addEventListener('click',openInvite);
+envelope.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openInvite();}});
+const target=new Date('2027-02-04T20:00:00+02:00').getTime();
+function tick(){let diff=Math.max(0,target-Date.now());document.getElementById('days').textContent=String(Math.floor(diff/86400000)).padStart(3,'0');document.getElementById('hours').textContent=String(Math.floor(diff%86400000/3600000)).padStart(2,'0');document.getElementById('minutes').textContent=String(Math.floor(diff%3600000/60000)).padStart(2,'0');document.getElementById('seconds').textContent=String(Math.floor(diff%60000/1000)).padStart(2,'0');}
+tick();setInterval(tick,1000);
+document.getElementById('calendarBtn').addEventListener('click',()=>{
+ const start='20270204T180000Z', end='20270204T200000Z';
+ const url='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Keroles & Mera — Wedding')+'&dates='+start+'/'+end+'&details='+encodeURIComponent('We would be delighted to celebrate with you.')+'&location='+encodeURIComponent('Maldivia');
+ window.open(url,'_blank','noopener');
+});
+// The supplied MP3 is hosted locally; no YouTube link or separate sound button is used.
+
+// RSVP is securely handled by the embedded Tally form.\n>

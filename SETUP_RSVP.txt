@@ -1,0 +1,18 @@
+KER OLES & MERA — RSVP SETUP
+
+Your Tally RSVP form is already embedded in index.html:
+https://tally.so/r/gbL9YP
+
+No Google Apps Script is required.
+
+TO CONNECT TALLY TO GOOGLE SHEETS:
+1. Sign in to Tally and open your form.
+2. Open Integrations (or the form's Integrations tab).
+3. Choose Google Sheets and connect your Google account.
+4. Select or create a spreadsheet for the responses.
+5. Turn on the integration/save changes.
+6. Submit one test RSVP and confirm it appears as a new row in the sheet.
+
+The invitation keeps its existing design, photo, envelope animation, countdown,
+venue map button, calendar button, and wedding music. The RSVP form is displayed
+inside the invitation's matching decorative panel.
